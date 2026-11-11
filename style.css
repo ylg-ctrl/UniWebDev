@@ -4,24 +4,54 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box; /* Include padding and border*/
+    box-sizing: border-box;
+    /* Include padding and border*/
 }
 
 body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    color: #e5b31f;
+    /*Readability*/
+    color: #222222;
+    font-size: 16px;
     line-height: 1.6;
 
     /* Background Image and properties */
-    background-image: 
+    background-image:
         linear-gradient(rgba(20, 20, 20, 0.88), rgba(30, 20, 15, 0.92)),
         url('car3.jpg');
-    background-position: center;     /* Center the background image */
-    background-size: cover;          /* Cover the full screen */
-    background-repeat: no-repeat;    /* Do not repeat the image */
-    background-attachment: fixed;    /* Fix background when scrolling */
+    background-position: center;
+    /* Center the background image */
+    background-size: cover;
+    /* Cover the full screen */
+    background-repeat: no-repeat;
+    /* Do not repeat the image */
+    background-attachment: fixed;
+    /* Fix background when scrolling */
+}
+
+.skip-link {
+    position: absolute;
+    top: -50px;
+    left: 10px;
+    padding: 8px 12px;
+    color: #ffffff;
+    background-color: #222222;
+    z-index: 1;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+a:focus-visible {
+    outline: 3px solid #8a3c00;
+    outline-offset: 3px;
+}
+
+nav a:focus-visible {
+    outline-color: #ffd54f;
 }
 
 /* ==========================================================================
@@ -31,19 +61,21 @@ header {
     text-align: center;
     padding: 25px 15px;
     background-color: rgba(255, 255, 255, 0.95);
-    border-bottom: 3px solid #d2691e; /* Box model border */
+    border-bottom: 3px solid #d2691e;
+    /* Box model border */
 }
 
 header h1 {
     margin: 0 0 10px 0;
-    color: #d2691e;
+    color: #8a3c00;
     font-size: 40px;
     font-family: "Isometra", serif;
 }
 
 nav {
     display: inline-block;
-    padding: 8px 20px;          /* Box model padding */
+    padding: 8px 20px;
+    /* Box model padding */
     background: #222222;
     border-radius: 20px;
 }
@@ -60,7 +92,7 @@ nav a[href$=".html"] {
 
 /*  Pseudo-class selector (Hover effect) */
 nav a:hover {
-    color: #d2691e;
+    color: #ffd54f;
     background-color: rgba(255, 255, 255, 0.1);
     border-radius: 4px;
 }
@@ -69,19 +101,27 @@ nav a:hover {
    3. Main Content & Headings
    ========================================================================== */
 main {
-    width: 90%;                 /* Box model width */
+    width: 90%;
+    /* Box model width */
     max-width: 1000px;
-    margin: 30px auto;          /*  Box model margin */
+    margin: 30px auto;
+    /*  Box model margin */
+    padding: 25px;
+    color: #222222;
+    background-color: #ffffff;
+    border-radius: 12px;
 }
 
 /* Child selector */
-section > h2 {
-    color: #d2691e;
+section>h2 {
+    color: #8a3c00;
     font-size: 26px;
     margin-top: 10px;
     margin-bottom: 15px;
-    padding-left: 12px;         /* Box model padding */
-    border-left: 6px solid #d2691e; /*  Box model border */
+    padding-left: 12px;
+    /* Box model padding */
+    border-left: 6px solid #8a3c00;
+    /*  Box model border */
     border-bottom: 1px solid #e0e0e0;
     padding-bottom: 5px;
 }
@@ -91,9 +131,12 @@ section > h2 {
    ========================================================================== */
 section {
     background-color: #ffffff;
-    padding: 25px;              /*Boxpadding */
-    margin: 20px 0;             /* Boxmargin */
-    border: 1px solid #e0e0e0;  /*Boxborder */
+    padding: 25px;
+    /*Boxpadding */
+    margin: 20px 0;
+    /* Boxmargin */
+    border: 1px solid #e0e0e0;
+    /*Boxborder */
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
@@ -101,12 +144,16 @@ section {
 /*Attribute selector for images */
 img[alt] {
     display: block;
-    width: 100%;                /*Boxwidth */
+    width: 100%;
+    /*Boxwidth */
     max-width: 650px;
-    height: auto;               /*Boxheight */
-    margin: 15px auto;          /*boxmargin*/
+    height: auto;
+    /*Boxheight */
+    margin: 15px auto;
+    /*boxmargin*/
     border-radius: 8px;
-    border: 1px solid #cccccc;  /*Boxborder */
+    border: 1px solid #cccccc;
+    /*Boxborder */
 }
 
 figure {
@@ -116,8 +163,17 @@ figure {
 
 figure p {
     font-size: 0.85em;
-    color: #777777;
+    color: #595959;
     margin-top: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none;
+    }
 }
 
 /* ==========================================================================
@@ -125,11 +181,13 @@ figure p {
    ========================================================================== */
 footer {
     margin-top: 40px;
-    padding: 20px;              /*Box model padding */
+    padding: 20px;
+    /*Box model padding */
     text-align: center;
     background-color: #1a1a1a;
     color: #aaaaaa;
-    border-top: 3px solid #d2691e; /*Box model border */
+    border-top: 3px solid #d2691e;
+    /*Box model border */
     font-size: 0.9em;
 }
 
